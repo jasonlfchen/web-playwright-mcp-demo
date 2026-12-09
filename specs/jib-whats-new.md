@@ -9,9 +9,11 @@ Validate pickup-store availability for the Colorado and California locations in 
 
 ## Preconditions
 - Start each scenario from the application root in a fresh browser session with no authenticated user and no pre-existing cart state.
-- Use `tests/data/order.json` as the source for location and item data:
-  - Colorado: ZIP `80220`, store `15255 E 38TH AVE`, item `Doomsday Dipping Box`.
-  - California: ZIP `91030`, store `901 W LAS TUNAS DR`, item `Doomsday Dipping Box`.
+- Use `tests/data/store-locations.json` for pickup location data and
+  `tests/data/order.json` for item data:
+  - Colorado: ZIP `80220`, store `15255 E 38TH AVE`.
+  - California: ZIP `91030`, store `901 W LAS TUNAS DR`.
+  - Exclusive item: `Doomsday Dipping Box`.
 - Do not place an order or submit payment.
 
 ## Scenarios
@@ -19,7 +21,7 @@ Validate pickup-store availability for the Colorado and California locations in 
 ### Scenario 1.1 — Colorado store is available for pickup
 - **Priority:** P1
 - **Tags:** @regression
-- **Preconditions:** Fresh unauthenticated session at the application root; Colorado ZIP and store are available from the order data.
+- **Preconditions:** Fresh unauthenticated session at the application root; Colorado ZIP and store are available from the store locations data.
 - **Steps:**
   1. Start an order — expected: the pickup location search is displayed.
   2. Search using ZIP `80220` and select the Denver result.
@@ -32,7 +34,7 @@ Validate pickup-store availability for the Colorado and California locations in 
 ### Scenario 1.2 — California store is available for pickup
 - **Priority:** P1
 - **Tags:** @regression
-- **Preconditions:** Fresh unauthenticated session at the application root; California ZIP and store are available from the order data.
+- **Preconditions:** Fresh unauthenticated session at the application root; California ZIP and store are available from the store locations data.
 - **Steps:**
   1. Start an order — expected: the pickup location search is displayed.
   2. Search using ZIP `91030` and select the South Pasadena result.

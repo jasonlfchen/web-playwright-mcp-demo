@@ -3,6 +3,7 @@ import { HomePage } from '../../src/pages/HomePage';
 import { LocationPage } from '../../src/pages/LocationPage';
 import { MenuPage } from '../../src/pages/MenuPage';
 import order from '../data/order.json';
+import storeLocations from '../data/store-locations.json';
 
 test.describe("What's New menu", () => {
   test('shows Doomsday Dipping Box details @regression', async ({ page }) => {
@@ -14,16 +15,19 @@ test.describe("What's New menu", () => {
       await home.goto();
       await home.dismissCookieConsent();
       await home.startOrder();
-      await location.selectPickupStore(order.california.zipcode, order.california.store);
+      await location.selectPickupStore(
+        storeLocations.california.zipcode,
+        storeLocations.california.store,
+      );
       await home.dismissCookieConsent();
     });
 
     await test.step('Open the item from What’s New', async () => {
       await menu.goto();
       await menu.openWhatsNew();
-      await expect(menu.productLink(order.california.item)).toBeVisible();
-      await menu.openProduct(order.california.item);
-      await expect(menu.productHeading(order.california.item)).toBeVisible();
+      await expect(menu.productLink(order.exclusiveItem.item)).toBeVisible();
+      await menu.openProduct(order.exclusiveItem.item);
+      await expect(menu.productHeading(order.exclusiveItem.item)).toBeVisible();
     });
   });
 
@@ -36,13 +40,16 @@ test.describe("What's New menu", () => {
       await home.goto();
       await home.dismissCookieConsent();
       await home.startOrder();
-      await location.selectPickupStore(order.california.zipcode, order.california.store);
+      await location.selectPickupStore(
+        storeLocations.california.zipcode,
+        storeLocations.california.store,
+      );
       await home.dismissCookieConsent();
 
       await menu.goto();
       await menu.openWhatsNew();
-      await menu.openProduct(order.california.item);
-      await expect(menu.productHeading(order.california.item)).toBeVisible();
+      await menu.openProduct(order.exclusiveItem.item);
+      await expect(menu.productHeading(order.exclusiveItem.item)).toBeVisible();
     });
 
     await test.step('Add the item and verify the cart', async () => {
@@ -63,13 +70,16 @@ test.describe("What's New menu", () => {
       await home.goto();
       await home.dismissCookieConsent();
       await home.startOrder();
-      await location.selectPickupStore(order.california.zipcode, order.california.store);
+      await location.selectPickupStore(
+        storeLocations.california.zipcode,
+        storeLocations.california.store,
+      );
       await home.dismissCookieConsent();
 
       await menu.goto();
       await menu.openWhatsNew();
-      await menu.openProduct(order.california.item);
-      await expect(menu.productHeading(order.california.item)).toBeVisible();
+      await menu.openProduct(order.exclusiveItem.item);
+      await expect(menu.productHeading(order.exclusiveItem.item)).toBeVisible();
     });
 
     await test.step('Increase the item subtotal above $100 and attempt to add it', async () => {

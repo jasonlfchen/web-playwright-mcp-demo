@@ -1,7 +1,7 @@
 import { test, expect } from '../../src/fixtures/base';
 import { HomePage } from '../../src/pages/HomePage';
 import { LocationPage } from '../../src/pages/LocationPage';
-import order from '../data/order.json';
+import storeLocations from '../data/store-locations.json';
 
 test.describe('Pickup store locations', () => {
   test('selects the Colorado pickup store @regression', async ({ page }) => {
@@ -15,18 +15,22 @@ test.describe('Pickup store locations', () => {
     });
 
     await test.step('Choose Denver and select the Aurora store', async () => {
-      await location.searchLocation(order.colorado.zipcode);
-      await expect(location.searchSuggestion(order.colorado.zipcode)).toBeVisible();
-      await location.selectSearchSuggestion(order.colorado.zipcode);
+      await location.searchLocation(storeLocations.colorado.zipcode);
+      await expect(location.searchSuggestion(storeLocations.colorado.zipcode)).toBeVisible();
+      await location.selectSearchSuggestion(storeLocations.colorado.zipcode);
 
       // Store cards load asynchronously after selecting the ZIP suggestion.
-      await expect(location.storeCard(order.colorado.store)).toBeVisible({ timeout: 30000 });
-      await expect(location.storeAddressHeading(order.colorado.store)).toBeVisible();
-      await location.selectStore(order.colorado.store);
+      await expect(location.storeCard(storeLocations.colorado.store)).toBeVisible({
+        timeout: 30000,
+      });
+      await expect(location.storeAddressHeading(storeLocations.colorado.store)).toBeVisible();
+      await location.selectStore(storeLocations.colorado.store);
     });
 
     await home.dismissCookieConsent();
-    await expect(home.activePickupButton).toContainText(new RegExp(order.colorado.store, 'i'));
+    await expect(home.activePickupButton).toContainText(
+      new RegExp(storeLocations.colorado.store, 'i'),
+    );
   });
 
   test('selects the California pickup store @regression', async ({ page }) => {
@@ -40,17 +44,21 @@ test.describe('Pickup store locations', () => {
     });
 
     await test.step('Choose South Pasadena and select the San Gabriel store', async () => {
-      await location.searchLocation(order.california.zipcode);
-      await expect(location.searchSuggestion(order.california.zipcode)).toBeVisible();
-      await location.selectSearchSuggestion(order.california.zipcode);
+      await location.searchLocation(storeLocations.california.zipcode);
+      await expect(location.searchSuggestion(storeLocations.california.zipcode)).toBeVisible();
+      await location.selectSearchSuggestion(storeLocations.california.zipcode);
 
       // Store cards load asynchronously after selecting the ZIP suggestion.
-      await expect(location.storeCard(order.california.store)).toBeVisible({ timeout: 30000 });
-      await expect(location.storeAddressHeading(order.california.store)).toBeVisible();
-      await location.selectStore(order.california.store);
+      await expect(location.storeCard(storeLocations.california.store)).toBeVisible({
+        timeout: 30000,
+      });
+      await expect(location.storeAddressHeading(storeLocations.california.store)).toBeVisible();
+      await location.selectStore(storeLocations.california.store);
     });
 
     await home.dismissCookieConsent();
-    await expect(home.activePickupButton).toContainText(new RegExp(order.california.store, 'i'));
+    await expect(home.activePickupButton).toContainText(
+      new RegExp(storeLocations.california.store, 'i'),
+    );
   });
 });

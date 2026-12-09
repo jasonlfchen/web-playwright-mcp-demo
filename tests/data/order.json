@@ -1,4 +1,3 @@
 {
-  "colorado": { "zipcode": "80220", "store": "15255 E 38TH AVE", "item": "Doomsday Dipping Box" },
-  "california": { "zipcode": "91030", "store": "901 W LAS TUNAS DR", "item": "Doomsday Dipping Box" }
+  "exclusiveItem": { "item": "Doomsday Dipping Box" }
 }
