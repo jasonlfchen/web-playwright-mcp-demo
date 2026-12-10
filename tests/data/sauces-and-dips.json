@@ -1,0 +1,23 @@
+{
+  "maxSaucesOrDips": 6,
+  "saucesAndDips": [
+    "Honey Garlic Sriracha Dip Cup",
+    "Buttermilk Ranch Dip Cup",
+    "Honey Mustard Dip Cup",
+    "BBQ Sauce Dip Cup",
+    "Frank's Red Hot® Dip Cup",
+    "Creamy Avocado Lime Dip Cup",
+    "Good Good Sauce Dip Cup",
+    "Bacony Buttermilk Ranch Dip Cup",
+    "Marinara Dip Cup",
+    "Taco Sauce Packet",
+    "Ketchup Packet",
+    "Mustard Packet",
+    "Real Mayo Packet",
+    "Soy Sauce Packet",
+    "Strawberry Jelly Packet",
+    "Grape Jelly Packet",
+    "Secret Sauce Packet"
+  ],
+  "utensils": ["Fork", "Knife", "Straw", "Stirrer"]
+}

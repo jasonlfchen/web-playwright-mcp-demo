@@ -1,32 +1,14 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import saucesAndDips from '../../tests/data/sauces-and-dips.json';
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 const extraOptions = [
-  'Honey Garlic Sriracha Dip Cup',
-  'Buttermilk Ranch Dip Cup',
-  'Honey Mustard Dip Cup',
-  'BBQ Sauce Dip Cup',
-  "Frank's Red Hot® Dip Cup",
-  'Creamy Avocado Lime Dip Cup',
-  'Good Good Sauce Dip Cup',
-  'Bacony Buttermilk Ranch Dip Cup',
-  'Marinara Dip Cup',
-  'Taco Sauce Packet',
-  'Ketchup Packet',
-  'Mustard Packet',
-  'Real Mayo Packet',
-  'Soy Sauce Packet',
-  'Strawberry Jelly Packet',
-  'Grape Jelly Packet',
-  'Secret Sauce Packet',
-  'Fork',
-  'Knife',
-  'Straw',
-  'Stirrer',
+  ...saucesAndDips.saucesAndDips,
+  ...saucesAndDips.utensils,
 ];
 
 export class MenuPage extends BasePage {
@@ -41,9 +23,11 @@ export class MenuPage extends BasePage {
   readonly emptyBagHeading: Locator;
   readonly checkOutButton: Locator;
   readonly restrictionMessage: Locator;
+  readonly sauceLimitAlert: Locator;
   readonly quantityIncreaseButton: Locator;
   readonly unnamedExtraButtons: Locator;
   private availableExtraOptions: string[] = [];
+  private baseExtraButtonCount = 0;
 
   constructor(page: Page) {
     super(page);
@@ -64,6 +48,10 @@ export class MenuPage extends BasePage {
     this.unnamedExtraButtons = this.cartDialog.getByRole('button', { name: '', exact: true });
     this.restrictionMessage = page.getByText(
       'You cannot add more than $100 worth of items to your cart.',
+      { exact: true },
+    );
+    this.sauceLimitAlert = page.getByText(
+      "You've hit the limit for sauces and dips in your order.",
       { exact: true },
     );
     // The quantity stepper controls are unnamed; its increment button is the last one.
@@ -136,23 +124,28 @@ export class MenuPage extends BasePage {
         `Expected ${expectedButtonCount} unnamed extra controls, but found ${buttonCount}.`,
       );
     }
+    this.baseExtraButtonCount = buttonCount - this.availableExtraOptions.length * 2;
   }
 
   async addExtra(extra: string): Promise<void> {
+    await this.extraIncreaseButton(extra).click();
+  }
+
+  extraIncreaseButton(extra: string): Locator {
     const optionIndex = this.availableExtraOptions.indexOf(extra);
     if (optionIndex === -1) {
       throw new Error(`Unsupported sauce or utensil "${extra}".`);
     }
 
-    const buttonCount = await this.unnamedExtraButtons.count();
-    const baseButtonCount = buttonCount - this.availableExtraOptions.length * 2;
-    if (baseButtonCount < 3) {
-      throw new Error(`Unexpected number of unnamed extra controls: ${buttonCount}.`);
+    if (this.baseExtraButtonCount < 3) {
+      throw new Error(
+        'Sauces and utensils must be opened before locating an extra increment button.',
+      );
     }
 
     // The site exposes quantity steppers without accessible names, ordered by section.
-    const incrementButtonIndex = baseButtonCount + optionIndex * 2 + 1;
-    await this.unnamedExtraButtons.nth(incrementButtonIndex).click();
+    const incrementButtonIndex = this.baseExtraButtonCount + optionIndex * 2 + 1;
+    return this.unnamedExtraButtons.nth(incrementButtonIndex);
   }
 
   cartItemHeading(name: string): Locator {
