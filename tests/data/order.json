@@ -1,3 +1,8 @@
 {
-  "exclusiveItem": { "item": "Doomsday Dipping Box" }
+  "exclusiveItem": { "item": "Doomsday Dipping Box" },
+  "breakfastItem": {
+    "item": "Loaded Breakfast Sandwich",
+    "sauces": ["Buttermilk Ranch Dip Cup", "Soy Sauce Packet"],
+    "utensils": ["Fork"]
+  }
 }
